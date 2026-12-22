@@ -1,0 +1,104 @@
+name: Prueba
+
+# Copiado por ops/cicd/canales.mjs (tramoya-dev/tramoya) en cada versión: no editar a mano aquí.
+#
+# Prueba la fórmula de este tap en macOS y Linux: instala la versión «desde» con la fórmula que la publicó (del
+# historial de este repositorio), arranca Tramoya, actualiza a «hasta» y desinstala. Solo usa las descargas públicas de
+# tramoya-dev/releases; sin secretos y sin contar (HOMEBREW_TRAMOYA_NO_COUNT). En un repositorio público, Actions no
+# cobra minutos, tampoco en macOS.
+#
+#   gh workflow run prueba.yml -R tramoya-dev/homebrew-tap -f desde=0.3.0 -f hasta=0.3.1
+
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: Versión que se instala primero (X.Y.Z)
+        required: true
+      hasta:
+        description: Versión a la que se actualiza (X.Y.Z)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prueba-${{ inputs.desde }}-${{ inputs.hasta }}
+  cancel-in-progress: true
+
+env:
+  DESDE: ${{ inputs.desde }}
+  HASTA: ${{ inputs.hasta }}
+  TRAMOYA_NO_COUNT: '1'
+  HOMEBREW_TRAMOYA_NO_COUNT: '1'
+  HOMEBREW_NO_ANALYTICS: '1'
+  HOMEBREW_NO_AUTO_UPDATE: '1'
+
+jobs:
+  homebrew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Versiones válidas
+        run: |
+          for v in "$DESDE" "$HASTA"; do
+            [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Versión no válida: $v (se espera X.Y.Z)"; exit 1; }
+          done
+
+      - name: Homebrew en el PATH
+        # En Ubuntu viene instalado pero fuera del PATH.
+        run: |
+          if ! command -v brew >/dev/null; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
+          dirname "$(command -v brew)" >> "$GITHUB_PATH"
+
+      - name: Instalar, arrancar, actualizar y desinstalar
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/brew"
+          mkdir -p "$work"
+          tap="$(brew --repository)/Library/Taps/local/homebrew-tramoya"
+          brew tap-new --no-git local/tramoya >/dev/null
+          # La fórmula de una versión, del commit de este repositorio que la publicó.
+          formula() {
+            for c in $(git rev-list HEAD -- Formula/tramoya.rb); do
+              if git show "$c:Formula/tramoya.rb" | grep -qx "  version \"$1\""; then
+                git show "$c:Formula/tramoya.rb" > "$tap/Formula/tramoya.rb"
+                return
+              fi
+            done
+            echo "::error::Este tap no tiene la fórmula de la $1."
+            exit 1
+          }
+          smoke() {
+            TRAMOYA_PORT=5186 TRAMOYA_DATA_DIR="$work/datos" TRAMOYA_TRAY=0 tramoya --no-browser
+            curl -fsS http://127.0.0.1:5186/api/info | grep -q "\"version\":\"$1\"" || { echo "No responde la $1"; exit 1; }
+            # El lanzador arranca desde opt/tramoya (enlace), no desde Cellar: se busca por libexec.
+            pkill -f "tramoya/libexec/server/Tramoya" || true
+            for _ in $(seq 20); do curl -fs http://127.0.0.1:5186/api/info >/dev/null || break; sleep 0.5; done
+            ! curl -fs http://127.0.0.1:5186/api/info >/dev/null || { echo "La $1 no se paró"; exit 1; }
+          }
+
+          formula "$DESDE"
+          brew install local/tramoya/tramoya
+          brew test local/tramoya/tramoya
+          smoke "$DESDE"
+
+          formula "$HASTA"
+          brew upgrade local/tramoya/tramoya
+          [ "$(tr -d '[:space:]' < "$(brew --prefix)/opt/tramoya/libexec/VERSION")" = "$HASTA" ] || { echo "No se actualizó a la $HASTA"; exit 1; }
+          smoke "$HASTA"
+
+          # --force: quita también el keg anterior, que Homebrew deja hasta su limpieza periódica (en el runner de macOS no
+          # se limpia al actualizar).
+          brew uninstall --force tramoya
+          [ ! -d "$(brew --prefix)/Cellar/tramoya" ] || { echo "Homebrew no quitó el Cellar"; exit 1; }
+          echo "Homebrew: instalar, actualizar y desinstalar, correcto."
