@@ -1,29 +1,29 @@
-# Generada por ops/cicd/canales.mjs (tramoya-dev/tramoya) al publicar la versión 0.3.0: no editar a mano.
+# Generada por ops/cicd/canales.mjs (tramoya-dev/tramoya) al publicar la versión 0.3.1: no editar a mano.
 class Tramoya < Formula
   desc "Local web UI to orchestrate Claude Code sessions"
   homepage "https://tramoya.dev"
-  version "0.3.0"
+  version "0.3.1"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.0/tramoya-0.3.0-osx-arm64.tar.gz"
-      sha256 "d0dc07ac73aa1a657045a53478881726601d3b84b1828b382afce5725d632a24"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-osx-arm64.tar.gz"
+      sha256 "1e3ec03490d131c1b822e1b3008f3e316f8602bf7d37b9e363b8c6cced6e925f"
     end
     on_intel do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.0/tramoya-0.3.0-osx-x64.tar.gz"
-      sha256 "c6228c540faa023d89b8408e85021be836649cbdda4fbd9d7441b1c9740075f6"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-osx-x64.tar.gz"
+      sha256 "0a98ce8bf37a7050ef084800d3200cf81c730040f38434bcabdad8d2afeed048"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.0/tramoya-0.3.0-linux-arm64.tar.gz"
-      sha256 "aacb47e6baf4ce7ab2d900e8602ce2df999412a311e9f1726fef6625c8544fc3"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-linux-arm64.tar.gz"
+      sha256 "f307d7f75bc27e0ef4bf6fca975731e9379c07f0d0784d168ba46ee32fc2eb18"
     end
     on_intel do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.0/tramoya-0.3.0-linux-x64.tar.gz"
-      sha256 "662a33558e0e519714d6d6d284c27512e792f6b28d576edeeadc79b919fc210a"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-linux-x64.tar.gz"
+      sha256 "61bb0e5ddfccab4c917c8c5c9058608cfe6768008e2019f69137d71d7f62fba1"
     end
   end
 
