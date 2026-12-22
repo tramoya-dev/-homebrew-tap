@@ -2,7 +2,7 @@ name: Prueba
 
 # Copiado por ops/cicd/canales.mjs (tramoya-dev/tramoya) en cada versión: no editar a mano aquí.
 #
-# Prueba la fórmula de este tap en macOS y Linux: instala la versión «desde» con la fórmula que la publicó (del
+# Prueba la fórmula de este tap en macOS (Apple Silicon e Intel) y Linux: instala la versión «desde» con la fórmula que la publicó (del
 # historial de este repositorio), arranca Tramoya, actualiza a «hasta» y desinstala. Solo usa las descargas públicas de
 # tramoya-dev/releases; sin secretos y sin contar (HOMEBREW_TRAMOYA_NO_COUNT). En un repositorio público, Actions no
 # cobra minutos, tampoco en macOS.
@@ -39,7 +39,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        # macos-15-intel: la última imagen Intel de GitHub (hasta agosto de 2027); prueba la rama osx-x64 de la fórmula.
+        os: [macos-latest, macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
