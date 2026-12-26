@@ -1,29 +1,29 @@
-# Generada por ops/cicd/canales.mjs (tramoya-dev/tramoya) al publicar la versión 0.3.1: no editar a mano.
+# Generada por ops/cicd/canales.mjs (tramoya-dev/tramoya) al publicar la versión 0.4.0: no editar a mano.
 class Tramoya < Formula
   desc "Local web UI to orchestrate Claude Code sessions"
   homepage "https://tramoya.dev"
-  version "0.3.1"
+  version "0.4.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-osx-arm64.tar.gz"
-      sha256 "1e3ec03490d131c1b822e1b3008f3e316f8602bf7d37b9e363b8c6cced6e925f"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.4.0/tramoya-0.4.0-osx-arm64.tar.gz"
+      sha256 "7c0a3d7e2b5151958f550168337803bc9f0b14aa9b112b698c78a9125327467c"
     end
     on_intel do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-osx-x64.tar.gz"
-      sha256 "0a98ce8bf37a7050ef084800d3200cf81c730040f38434bcabdad8d2afeed048"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.4.0/tramoya-0.4.0-osx-x64.tar.gz"
+      sha256 "72750de66bc1057f513dafd50f514f8d7f278b75cbc1b5760fcac4b48770e5bd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-linux-arm64.tar.gz"
-      sha256 "f307d7f75bc27e0ef4bf6fca975731e9379c07f0d0784d168ba46ee32fc2eb18"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.4.0/tramoya-0.4.0-linux-arm64.tar.gz"
+      sha256 "7a9fa7dfb094ed2bf1e66b1adf775f5b65ad7c11dc1658b5a5c69630bd4d488b"
     end
     on_intel do
-      url "https://github.com/tramoya-dev/releases/releases/download/v0.3.1/tramoya-0.3.1-linux-x64.tar.gz"
-      sha256 "61bb0e5ddfccab4c917c8c5c9058608cfe6768008e2019f69137d71d7f62fba1"
+      url "https://github.com/tramoya-dev/releases/releases/download/v0.4.0/tramoya-0.4.0-linux-x64.tar.gz"
+      sha256 "37a771ddc0e32e7768832e99dd4821af771ecce8a0b682f25c4263d5de9ec920"
     end
   end
 
